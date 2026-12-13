@@ -3,3 +3,16 @@ FROM roundcube/roundcubemail:1.7.x-apache
 RUN apt-get update \
  && apt-get upgrade -y \
  && rm -rf /var/lib/apt/lists/*
+
+RUN cd /var/www/html && \
+    composer require \
+      slohmaier/roundcube_caldav_suite:^1.1 \
+      --no-scripts --no-interaction --prefer-dist
+
+COPY config/plugins/roundcube_caldav_suite/config.inc.php \
+     /var/www/html/plugins/roundcube_caldav_suite/config.inc.php
+
+COPY config/plugins/carddav/config.inc.php \
+     /var/www/html/plugins/carddav/config.inc.php
+
+RUN rm -rf /var/www/html/plugins/export_provisioning
