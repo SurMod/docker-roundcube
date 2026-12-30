@@ -1,8 +1,8 @@
 #!/bin/bash
-# Appended by post-setup: allow iframe embedding for Nextcloud mail_roundcube app
+# Solo se puede abrir dentro de una página del mismo dominio (Nextcloud, en /roundcube)
 CONFIG="/var/www/html/config/config.docker.inc.php"
 if [ -f "$CONFIG" ] && ! grep -q "x_frame_options" "$CONFIG"; then
-  echo "\$config['x_frame_options'] = false;" >> "$CONFIG"
+  echo "\$config['x_frame_options'] = 'sameorigin';" >> "$CONFIG"
 fi
 
 # Ensure config.inc.php has empty plugins array so docker config controls plugins

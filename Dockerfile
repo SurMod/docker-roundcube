@@ -15,6 +15,8 @@ COPY config/plugins/roundcube_caldav_suite/config.inc.php \
 COPY config/plugins/carddav/config.inc.php \
      /var/www/html/plugins/carddav/config.inc.php
 
+COPY config/apache-roundcube.conf /etc/apache2/conf-enabled/roundcube-alias.conf
+
 COPY config/entrypoint-custom.sh /entrypoint-tasks/post-setup/99-custom-config.sh
 RUN chmod +x /entrypoint-tasks/post-setup/99-custom-config.sh
 
